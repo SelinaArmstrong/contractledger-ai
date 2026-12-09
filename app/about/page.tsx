@@ -1,4 +1,4 @@
-import Link from 'next/link';
+/* oxlint-disable next/no-html-link-for-pages -- Workspace links unload the public analytics tag. */
 import {
   ArrowRight,
   FileSearch,
@@ -11,6 +11,7 @@ import {
 import { BrandMark } from '@/components/brand-mark';
 import { StructuredData } from '@/components/structured-data';
 import { pageMetadata, productStructuredData } from '@/lib/seo';
+import { AboutAnalytics } from './analytics';
 import styles from './page.module.css';
 
 export const metadata = pageMetadata({
@@ -91,11 +92,12 @@ export default function AboutPage() {
   return (
     <main className={styles.page}>
       <StructuredData data={productStructuredData()} />
+      <AboutAnalytics />
       <a href="#overview" className={styles.skip}>
         Skip to product overview
       </a>
       <header className={styles.header}>
-        <Link
+        <a
           className={styles.brand}
           href="/"
           aria-label="ContractLedger AI workspace"
@@ -104,13 +106,13 @@ export default function AboutPage() {
           <span>
             ContractLedger <b>AI</b>
           </span>
-        </Link>
+        </a>
         <nav aria-label="Product navigation">
           <a href="#capabilities">Capabilities</a>
           <a href="#questions">FAQ</a>
-          <Link className={styles.navCta} href="/">
+          <a className={styles.navCta} href="/">
             Open demo <ArrowRight size={16} />
-          </Link>
+          </a>
         </nav>
       </header>
 
@@ -132,12 +134,12 @@ export default function AboutPage() {
             signature.
           </p>
           <div className={styles.actions}>
-            <Link className={styles.primary} href="/">
+            <a className={styles.primary} href="/">
               Explore the live demo <ArrowRight size={18} />
-            </Link>
-            <Link className={styles.secondary} href="/?view=case-study">
+            </a>
+            <a className={styles.secondary} href="/?view=case-study">
               Read the case study <ArrowRight size={18} />
-            </Link>
+            </a>
           </div>
           <p className={styles.note}>
             A portfolio project by Selina Armstrong. Fictional data throughout.
@@ -211,9 +213,9 @@ export default function AboutPage() {
               <Icon size={25} aria-hidden="true" />
               <h3>{title}</h3>
               <p>{body}</p>
-              <Link href={href}>
+              <a href={href}>
                 {cta} <ArrowRight size={16} />
-              </Link>
+              </a>
             </article>
           ))}
         </div>
@@ -234,9 +236,9 @@ export default function AboutPage() {
             supporting evidence, the right approvals and a reviewer who can
             stand behind the decision.
           </p>
-          <Link href="/?view=case-study">
+          <a href="/?view=case-study">
             See the product decisions <ArrowRight size={18} />
-          </Link>
+          </a>
         </div>
       </section>
       <section className={styles.section} id="questions">
@@ -264,9 +266,9 @@ export default function AboutPage() {
           <br />
           See the controls behind it.
         </h2>
-        <Link className={styles.primary} href="/">
+        <a className={styles.primary} href="/">
           Open ContractLedger AI <ArrowRight size={18} />
-        </Link>
+        </a>
       </section>
       <footer className={styles.footer}>
         <p>
