@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/postcss';
 import vinext from 'vinext';
 import { defineConfig } from 'vite';
@@ -16,6 +17,18 @@ export default defineConfig(async () => {
   const { cloudflare } = await import('@cloudflare/vite-plugin');
 
   return {
+    // ExcelJS only needs Parse. The full unzipper entry also imports the
+    // optional AWS S3 client, which is unavailable in this Worker.
+    resolve: {
+      alias: [
+        {
+          find: /^unzipper$/,
+          replacement: fileURLToPath(
+            new URL('./scripts/unzipper-worker.mjs', import.meta.url),
+          ),
+        },
+      ],
+    },
     css: { postcss: { plugins: [tailwindcss()] } },
     server: isCodexSeatbeltSandbox
       ? { watch: { useFsEvents: false, usePolling: true } }

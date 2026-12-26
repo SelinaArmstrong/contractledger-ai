@@ -58,11 +58,10 @@ Several properties are deliberate and are covered by tests in
 
 ## Known advisories in the dependency tree
 
-`npm audit` reports 10 moderate advisories, no high and no critical, across
-three distinct problems. All three are listed below: each was checked against
-how the code actually uses the package, and none is reachable here. They are
-listed rather than silenced, and will be cleared when the upstream projects
-release fixes that do not require a breaking change.
+CI runs `npm audit --audit-level=high` against the committed lockfile.
+The following moderate advisories remain under review. The ExcelJS override
+keeps unzipper on a patched version. The Worker bundles only its Parse entry
+because the application reads and writes XLSX buffers without S3 access.
 
 | Advisory | Path | Why it does not apply |
 | --- | --- | --- |
